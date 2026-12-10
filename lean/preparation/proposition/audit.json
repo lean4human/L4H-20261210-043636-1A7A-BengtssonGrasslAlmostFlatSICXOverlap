@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The instance NeZero d excludes dimension zero. At d = 1 the residue set contains only zero, so the conclusion has no test index.",
+      "clause": "odd-dimension-forward-scope",
+      "conclusion": "The target requires Eq. (8) for every eligible vector and every nonzero j, with the hypotheses in the order needed for the forward implication.",
+      "definitions": "A function ZMod d → ℂ gives one complex coordinate per residue, so it represents the complex vector space of dimension d in the stated basis.",
+      "dependencies": "The natural-number type, NeZero d, and Odd d encode the dimension scope. The remaining assumptions are defined in the frozen target using Mathlib.",
+      "hypotheses": "The antecedents are the almost flat ansatz on v and the full Weyl–Heisenberg SIC condition on the positively normalized vector Ψ = Nv.",
+      "nonvacuity": "Section 3.1, pp. 7–8, gives explicit vectors that are SIC fiducials upon normalization in dimension 7. They supply instances with nonzero shift indices.",
+      "quantifiers": "For every positive odd integer d, the statement ranges over each complex vector indexed by the residues modulo d and each nonzero residue j.",
+      "scope_and_credit": "The title conjecture of Bengtsson and Grassl in arXiv v1 p. 3 says all odd dimensions. The families studied in the paper supply examples of that scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm of a complex number is nonnegative, so |vⱼ|² = 1 is equivalent to ‖vⱼ‖ = 1. The equation for v₀ fixes the exceptional coordinate separately.",
+      "clause": "almost-flat-ansatz-and-normalization",
+      "conclusion": "These formulas establish the ansatz and scale used as inputs to the SIC hypothesis and the unnormalized equality in Eq. (8).",
+      "definitions": "Equations (4)–(5) give x₀ = −2 − √(d+1), v₀ = √x₀ on the positive imaginary ray, and 1/N² = d−1−x₀.",
+      "dependencies": "The formal normalization is pointwise multiplication by the complex coercion of the reciprocal real square root. Complex conjugation encodes the reflection in Eq. (5).",
+      "hypotheses": "The target enforces v₀ = i√(√(d+1)+2), unit modulus on each nonzero coordinate, and v₋ⱼ = −conj(vⱼ) on that same domain.",
+      "nonvacuity": "The prescribed squared norm of v is (d−1)+(2+√(d+1)), which is positive at every eligible d and yields a well-defined positive scale.",
+      "quantifiers": "The zeroth coordinate and positive scale are fixed for each d. Unit modulus and conjugate reflection apply to every nonzero residue j.",
+      "scope_and_credit": "Equations (4)–(5) and the p. 3 phase discussion fix the imaginary convention used by Bengtsson and Grassl. A simultaneous sign reversal preserves the premise and Eq. (8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In odd dimension τᵈ = 1, and ωᵈ = 1. Thus the phases are well-defined on residues. The displacement at (0,0) is the identity.",
+      "clause": "weyl-operators-and-character",
+      "conclusion": "Expanding XᵃZᵇ gives the sum of conj(ψ(r+a)) times ψ(r) times ω^(br). Taking the modulus removes τᵃᵇ and gives the target's scalar expression.",
+      "definitions": "The basis rules are X|r⟩ = |r+1⟩ and Z|r⟩ = ωʳ|r⟩. Equation (2) places the unit scalar τᵃᵇ before the ordered product XᵃZᵇ.",
+      "dependencies": "The Mathlib character ZMod.stdAddChar evaluated at b*r supplies precisely ω^(br). The inner product is conjugate-linear in the first vector.",
+      "hypotheses": "The Weyl operators specify the modulus constraints for Ψ. The positivity and oddness of d fix the cyclic group and the phase convention.",
+      "nonvacuity": "At d = 7, both r and r+a range over seven coordinates as required for the published examples. The coordinate sum is well-defined for every residue pair.",
+      "quantifiers": "The standard basis index r and Weyl exponents a and b are residues modulo d. The operators are defined for all such indices, including zero.",
+      "scope_and_credit": "The operator conventions come from the preprint's Eqs. (1)–(2). Passing to phase-free coordinate norms is the transcription used by the frozen Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity pair obeys unit normalization. At d = 1 that pair is the entire Weyl index set and the universal modulus clause has an empty domain.",
+      "clause": "normalized-sic-condition",
+      "conclusion": "This predicate supplies the entire antecedent about the SIC in the forward conjecture. The prescribed phase of the X-overlap is the later conclusion.",
+      "definitions": "The unit condition ‖Ψ‖₂ = 1 becomes star ψ ⬝ᵥ ψ = 1. Arbitrary phases in Eq. (3) become modulus 1/√(d+1).",
+      "dependencies": "The standard additive character and cyclic sum implement the scalar Weyl overlap. The unit scalar phase has modulus one, so its removal preserves Eq. (3).",
+      "hypotheses": "The Weyl modulus condition is imposed for all nonidentity pairs, including pairs with exactly one nonzero coordinate. The normalization requirement is explicit.",
+      "nonvacuity": "Section 3.1, pp. 7–8, identifies dimension-7 solutions as SIC fiducials after normalization, providing a tested instance of both SIC requirements.",
+      "quantifiers": "The predicate applies to Ψ = Nv. It requires the unit-vector equation and one modulus equation for every ordered pair (a,b) other than (0,0).",
+      "scope_and_credit": "The full SIC hypothesis is the Weyl–Heisenberg orbit criterion in the paragraph containing Eq. (3) of Bengtsson and Grassl's v1 preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restriction j ≠ 0 excludes the self-overlap. At odd d, multiplication by 2 is invertible modulo d, so the shift −2j is nontrivial for every eligible j.",
+      "clause": "negative-even-x-overlap",
+      "conclusion": "The complex equality has right-hand side (√(d+1)+1)·vⱼ², where the square is the complex square of a coordinate and carries its phase.",
+      "definitions": "The basis shift from Eq. (1) gives (Xᵏv)ᵣ = vᵣ₋ₖ. At k = −2j the conjugate inner product becomes the sum with second index r+2j.",
+      "dependencies": "Equation (26) explicitly shows the same periodic sum in the paper. In Lean the finite sum uses modular addition, complex conjugation, and the real coefficient coerced to ℂ.",
+      "hypotheses": "Both the almost flat ansatz and the normalized SIC premise are in force. The target tests the autocorrelation of the unnormalized coordinates v.",
+      "nonvacuity": "Section 3.1 reports dimension-7 SIC fiducials satisfying the identity. In that dimension every nonzero j has a distinct nontrivial even shift.",
+      "quantifiers": "After choosing d and v under the two antecedents, the equality is quantified over all nonzero j. Its left-hand sum is over every residue r.",
+      "scope_and_credit": "Bengtsson and Grassl propose the forward identity after Eq. (8). Their dimension-67 example in §3.3 addresses the converse. TrureTuring proves the forward identity at the cited commit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acb7ff53f6b630cf040712d71036332e7c2ea5cdb9ecbb11c3ba7fef8a6f728d",
+  "repository": "lean4human/L4H-20261210-043636-1A7A-BengtssonGrasslAlmostFlatSICXOverlap",
+  "reviewer_operation": "site-review-lcZVuak7wsuBUEH1HVU6dGNQOe1943bHMu0fT1Wl0L8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewed clauses cover the universal odd-dimensional conditional in the paragraph after Eq. (8), the complete almost flat ansatz and scale of Eqs. (4)–(5), and the unit SIC predicate from Eqs. (1)–(3). They also account for the nonzero residue and the direction of the negative even shift via Eq. (26). The conjugate reflection and the complex square keep the phase conventions. Section 3.3 supplies a separate negative answer to the converse.",
+  "source_digest": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6",
+  "target_id": "proposition"
+}

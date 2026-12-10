@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ be a positive odd integer and let $v=(v_r)_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\in\\mathbb{C}^d$ satisfy the almost flat ansatz below. Suppose that $\\Psi=Nv$ is a Weyl–Heisenberg symmetric informationally complete (SIC) fiducial.",
+      "id": "odd-dimension-forward-scope",
+      "lean_fragment": "  ∀ (d : ℕ) [NeZero d], Odd d → ∀ v : ZMod d → ℂ, almostFlatSICAnsatz d v →\n    almostFlatSICFiducial d (almostFlatSICNormalize d v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The almost flat ansatz fixes the phase of the zeroth component and the positive normalization factor via\n$$\nv_0=i\\sqrt{2+\\sqrt{d+1}},\\qquad\n|v_j|^2=1,\\quad v_{-j}=-\\overline{v_j}\\quad (j\\ne 0),\\qquad\nN=(d+1+\\sqrt{d+1})^{-1/2}.\n$$",
+      "id": "almost-flat-ansatz-and-normalization",
+      "lean_fragment": "noncomputable def almostFlatSICNormalize (d : ℕ) (v : ZMod d → ℂ) : ZMod d → ℂ :=\n  (((Real.sqrt ((d : ℝ) + 1 + Real.sqrt ((d : ℝ) + 1)) : ℝ) : ℂ)⁻¹) • v\n\n/-- The almost flat ansatz, with the positive imaginary square root at index zero. -/\ndef almostFlatSICAnsatz (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : Prop :=\n  v 0 = Complex.I * (Real.sqrt (Real.sqrt ((d : ℝ) + 1) + 2) : ℂ) ∧\n    ∀ j : ZMod d, j ≠ 0 → ‖v j‖ = 1 ∧ v (-j) = -conj (v j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the standard basis and Weyl operators\n$$\nX|r\\rangle=|r+1\\rangle,\\qquad Z|r\\rangle=\\omega^r|r\\rangle,\\qquad\nD_{a,b}=\\tau^{ab}X^aZ^b,\\qquad\n\\omega=e^{2\\pi i/d},\\quad \\tau=-e^{\\pi i/d}.\n$$",
+      "id": "weyl-operators-and-character",
+      "lean_fragment": "    ∀ a b : ZMod d, (a, b) ≠ (0, 0) →\n      ‖∑ r : ZMod d, conj (ψ (r + a)) * ψ r * ZMod.stdAddChar (b * r)‖ =\n        1 / Real.sqrt ((d : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The SIC condition on $\\Psi$ is\n$$\n\\|\\Psi\\|_2=1,\\qquad\n|\\langle\\Psi,D_{a,b}\\Psi\\rangle|=\\frac{1}{\\sqrt{d+1}}\n\\quad\\text{for }(a,b)\\ne(0,0).\n$$\nAll indices and shifts are modulo $d$. In the Lean formulation the unit scalar factor $\\tau^{ab}$ is omitted inside the absolute value. The cyclic character there is $\\omega^{br}$ at the residue $br$.",
+      "id": "normalized-sic-condition",
+      "lean_fragment": "def almostFlatSICFiducial (d : ℕ) [NeZero d] (ψ : ZMod d → ℂ) : Prop :=\n  star ψ ⬝ᵥ ψ = 1 ∧\n    ∀ a b : ZMod d, (a, b) ≠ (0, 0) →\n      ‖∑ r : ZMod d, conj (ψ (r + a)) * ψ r * ZMod.stdAddChar (b * r)‖ =\n        1 / Real.sqrt ((d : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bengtsson and Grassl conjecture that for every $j\\in\\mathbb{Z}/d\\mathbb{Z}$ with $j\\ne 0$,\n$$\n\\langle v,X^{-2j}v\\rangle\n=\\sum_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\overline{v_r}\\,v_{r+2j}\n=(\\sqrt{d+1}+1)\\,v_j^2.\n$$",
+      "id": "negative-even-x-overlap",
+      "lean_fragment": "    ∀ j : ZMod d, j ≠ 0 →\n      (∑ r : ZMod d, conj (v r) * v (r + 2 * j)) =\n        ((Real.sqrt ((d : ℝ) + 1) + 1 : ℝ) : ℂ) * v j ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-abf7b5d61a5aa5f49b9e618bf2ec57ab2590793e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states Eq. (8) as a finite periodic autocorrelation over residues, for every positive odd dimension and every almost flat vector whose positive normalization is a Weyl–Heisenberg SIC fiducial.",
+      "credit": "Ingemar Bengtsson and Markus Grassl formulated the conjecture in arXiv:2512.13201v1, §1, p. 3, after Eq. (8). Their §3.3 exhibits a dimension-67 counterexample to the converse. The later formal proof of the forward implication is credited to TrureTuring at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The SIC equations prescribe the modulus of every nontrivial Weyl overlap. The X-overlap equation also specifies the phases of the nontrivial shift overlaps from the squares of the almost flat coordinates. In the exact Stark-unit examples this yields identities between the units and sums of products of their square roots.",
+      "statement": "Let $d$ be a positive odd integer and let $v=(v_r)_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\in\\mathbb{C}^d$ satisfy the almost flat ansatz below. Suppose that $\\Psi=Nv$ is a Weyl–Heisenberg symmetric informationally complete (SIC) fiducial.\n\nBengtsson and Grassl conjecture that for every $j\\in\\mathbb{Z}/d\\mathbb{Z}$ with $j\\ne 0$,\n$$\n\\langle v,X^{-2j}v\\rangle\n=\\sum_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\overline{v_r}\\,v_{r+2j}\n=(\\sqrt{d+1}+1)\\,v_j^2.\n$$",
+      "title": "Bengtsson–Grassl conjecture on the X-overlap of almost flat SIC fiducials"
+    },
+    "zh": {
+      "contribution": "Lean 将式 (8) 写成剩余类上的有限周期自相关。它涵盖每个正奇数维度及每个满足近乎平坦设定、经正因子归一化后为 Weyl–Heisenberg SIC 基准向量的复向量。",
+      "credit": "Ingemar Bengtsson 与 Markus Grassl 在 arXiv:2512.13201v1 第 1 节第 3 页式 (8) 后提出正向猜想，并在第 3.3 节给出逆向的 67 维反例。正向蕴含的形式化证明归于 TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7。",
+      "motivation": "SIC 方程规定所有非平凡 Weyl 重叠的模长。X 重叠方程进一步用近乎平坦向量的分量平方确定非平凡移位重叠的相位。在以 Stark 单位表示的精确实例中，这给出单位与其平方根乘积之和之间的恒等式。",
+      "statement": "设 $d$ 为正奇数，且 $v=(v_r)_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\in\\mathbb{C}^d$ 满足下述近乎平坦设定。假定 $\\Psi=Nv$ 是 Weyl–Heisenberg 对称信息完备（SIC）基准向量。\n\nBengtsson 和 Grassl 猜想，对每个 $j\\in\\mathbb{Z}/d\\mathbb{Z}$ 且 $j\\ne 0$，均有\n$$\n\\langle v,X^{-2j}v\\rangle\n=\\sum_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\overline{v_r}\\,v_{r+2j}\n=(\\sqrt{d+1}+1)\\,v_j^2.\n$$",
+      "title": "Bengtsson–Grassl 近乎平坦 SIC 基准向量的 X 重叠猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043636-1A7A-BengtssonGrasslAlmostFlatSICXOverlap",
+  "review_scope": {
+    "boundary_cases": "At d = 1 there is no nonzero j and no nonidentity Weyl pair. At larger odd d, every eligible j gives a nontrivial shift because 2 is invertible modulo d. The normalization denominator is positive throughout the domain.",
+    "correspondence": {
+      "conclusion": "For every nonzero residue j the periodic autocorrelation at shift −2j equals (√(d+1)+1)·vⱼ² with the inner product conjugate-linear in its first argument.",
+      "correspondence": "Writing Eq. (3) in coordinates and taking moduli removes the scalar Weyl phase. Equation (1) gives the index r+2j in Eq. (8), which agrees with the sum displayed in Eq. (26).",
+      "definitions": "Equations (1)–(5) give the residue-indexed shift and clock, Weyl displacements, unit SIC overlap condition, imaginary zeroth coordinate, unit modulus and reflection off zero, and the positive normalization factor.",
+      "hypotheses": "Each positive odd dimension and each residue-indexed complex vector are quantified. The vector satisfies the ansatz and its normalized form satisfies all nonidentity Weyl overlap conditions.",
+      "reviewer": "site-review-lcZVuak7wsuBUEH1HVU6dGNQOe1943bHMu0fT1Wl0L8",
+      "scope": "This is the odd-dimensional forward conjecture. Proposition 1 rewrites its equality under the ansatz. The paper separately treats the converse, even-dimensional analogues, and additional permutation symmetries.",
+      "source_statement": "The conjecture paragraph in §1 p. 3 universally asserts the X-overlap equation for almost flat SIC fiducials in odd dimension. Equations (7) and (8) are the normalized and unnormalized forms."
+    },
+    "dependencies": "The target imports Mathlib for the cyclic index, additive character, finite sums, complex norm and conjugation. The indicated TrureTuring file supplies an independently pinned proof and the two coordinate identities for the proof submission.",
+    "domains": "The dimension is a positive odd natural number. The coordinates and exponents are in ZMod d, the coordinates take complex values, and real positive square roots give the scalars appearing in the complex equality.",
+    "nonvacuity": "Sections 3.1 and 3.2 exhibit dimension-7 and dimension-19 almost flat SIC examples. These dimensions have nonzero residues, so the forward conditional makes a substantive assertion.",
+    "preparer": "site-publication-abf7b5d61a5aa5f49b9e618bf2ec57ab2590793e",
+    "reviewer": "site-review-lcZVuak7wsuBUEH1HVU6dGNQOe1943bHMu0fT1Wl0L8",
+    "source_sha256": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6",
+    "target_digest": "b6e62bd57a2ea0c08cbc9d0ece2b2777abcbbdb8d358fb33579ea35cf61ebade"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ingemar Bengtsson",
+      "Markus Grassl"
+    ],
+    "locator": "§1, p. 3, Eq. (8) and the paragraph immediately after it beginning “We will refer to either of these equations (7) and (8) as the X-overlap equation.”",
+    "path": "README.md",
+    "prior_credit": "Bengtsson and Grassl state the forward implication as a conjecture and report tests in many exact examples. Their §3.3 gives a counterexample to the converse in dimension 67. TrureTuring proves the forward implication in D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "abf7b5d61a5aa5f49b9e618bf2ec57ab2590793e",
+    "sha256": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6"
+  },
+  "source_digest": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6",
+  "sources": {
+    "README.md": {
+      "sha256": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexConjugate\n\n/-- The rescaling in Eqs. (4) and (5). -/\nnoncomputable def almostFlatSICNormalize (d : ℕ) (v : ZMod d → ℂ) : ZMod d → ℂ :=\n  (((Real.sqrt ((d : ℝ) + 1 + Real.sqrt ((d : ℝ) + 1)) : ℝ) : ℂ)⁻¹) • v\n\n/-- The almost flat ansatz, with the positive imaginary square root at index zero. -/\ndef almostFlatSICAnsatz (d : ℕ) [NeZero d] (v : ZMod d → ℂ) : Prop :=\n  v 0 = Complex.I * (Real.sqrt (Real.sqrt ((d : ℝ) + 1) + 2) : ℂ) ∧\n    ∀ j : ZMod d, j ≠ 0 → ‖v j‖ = 1 ∧ v (-j) = -conj (v j)\n\n/-- Unit normalization and the Weyl overlap moduli of Eq. (3). -/\ndef almostFlatSICFiducial (d : ℕ) [NeZero d] (ψ : ZMod d → ℂ) : Prop :=\n  star ψ ⬝ᵥ ψ = 1 ∧\n    ∀ a b : ZMod d, (a, b) ≠ (0, 0) →\n      ‖∑ r : ZMod d, conj (ψ (r + a)) * ψ r * ZMod.stdAddChar (b * r)‖ =\n        1 / Real.sqrt ((d : ℝ) + 1)\n\n/-- Eq. (8) with the shift from Eq. (1) written as a periodic autocorrelation. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) [NeZero d], Odd d → ∀ v : ZMod d → ℂ, almostFlatSICAnsatz d v →\n    almostFlatSICFiducial d (almostFlatSICNormalize d v) →\n    ∀ j : ZMod d, j ≠ 0 →\n      (∑ r : ZMod d, conj (v r) * v (r + 2 * j)) =\n        ((Real.sqrt ((d : ℝ) + 1) + 1 : ℝ) : ℂ) * v j ^ 2\n",
+    "state": "preparing",
+    "target_digest": "b6e62bd57a2ea0c08cbc9d0ece2b2777abcbbdb8d358fb33579ea35cf61ebade"
+  },
+  "target_id": "proposition"
+}

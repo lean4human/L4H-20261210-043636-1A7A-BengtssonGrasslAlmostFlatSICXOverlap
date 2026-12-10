@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043636-1A7A-BengtssonGrasslAlmostFlatSICXOverlap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d$ be a positive odd integer and let $v=(v_r)_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\in\\mathbb{C}^d$ satisfy the almost flat ansatz below. Suppose that $\\Psi=Nv$ is a Weyl–Heisenberg symmetric informationally complete (SIC) fiducial.\n\nBengtsson and Grassl conjecture that for every $j\\in\\mathbb{Z}/d\\mathbb{Z}$ with $j\\ne 0$,\n$$\n\\langle v,X^{-2j}v\\rangle\n=\\sum_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\overline{v_r}\\,v_{r+2j}\n=(\\sqrt{d+1}+1)\\,v_j^2.\n$$",
+          "title": "Bengtsson–Grassl conjecture on the X-overlap of almost flat SIC fiducials",
+          "value": "The SIC equations give the moduli of the nontrivial shift overlaps. Eq. (8) determines their phases as well, using the squares of the corresponding coordinates of $v$. In the Stark-unit constructions discussed in the paper, this gives identities relating the units to products of their square roots."
+        },
+        "zh": {
+          "statement": "设 $d$ 为正奇数，且 $v=(v_r)_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\in\\mathbb{C}^d$ 满足下述近乎平坦设定。假定 $\\Psi=Nv$ 是 Weyl–Heisenberg 对称信息完备（SIC）基准向量。\n\nBengtsson 和 Grassl 猜想，对每个 $j\\in\\mathbb{Z}/d\\mathbb{Z}$ 且 $j\\ne 0$，均有\n$$\n\\langle v,X^{-2j}v\\rangle\n=\\sum_{r\\in\\mathbb{Z}/d\\mathbb{Z}}\\overline{v_r}\\,v_{r+2j}\n=(\\sqrt{d+1}+1)\\,v_j^2.\n$$",
+          "title": "Bengtsson–Grassl 近乎平坦 SIC 基准向量的 X 重叠猜想",
+          "value": "SIC 条件给出非平凡移位重叠的模长。式 (8) 进一步用 $v$ 的相应分量的平方确定这些重叠的相位。在论文讨论的 Stark 单位构造中，这给出了把单位与它们的平方根的乘积联系起来的恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ingemar Bengtsson",
+          "Markus Grassl"
+        ],
+        "locator": "§1, p. 3, Eq. (8) and the paragraph immediately after it beginning “We will refer to either of these equations (7) and (8) as the X-overlap equation.”",
+        "path": "README.md",
+        "prior_credit": "Bengtsson and Grassl state the forward implication as a conjecture and report tests in many exact examples. Their §3.3 gives a counterexample to the converse in dimension 67. TrureTuring proves the forward implication in D5.S3.Quantum.Magic.BengtssonGrasslAlmostFlatSIC.result at commit 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "abf7b5d61a5aa5f49b9e618bf2ec57ab2590793e",
+        "sha256": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6"
+      },
+      "state": "preparing",
+      "target_digest": "b6e62bd57a2ea0c08cbc9d0ece2b2777abcbbdb8d358fb33579ea35cf61ebade"
+    }
+  }
 }

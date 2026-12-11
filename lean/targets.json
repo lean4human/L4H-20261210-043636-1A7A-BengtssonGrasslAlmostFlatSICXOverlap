@@ -24,6 +24,30 @@
           "value": "SIC 条件给出非平凡移位重叠的模长。式 (8) 进一步用 $v$ 的相应分量的平方确定这些重叠的相位。在论文讨论的 Stark 单位构造中，这给出了把单位与它们的平方根的乘积联系起来的恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "At d = 1 there is no nonzero j and no nonidentity Weyl pair. At larger odd d, every eligible j gives a nontrivial shift because 2 is invertible modulo d. The normalization denominator is positive throughout the domain.",
+        "correspondence": {
+          "conclusion": "For every nonzero residue j the periodic autocorrelation at shift −2j equals (√(d+1)+1)·vⱼ² with the inner product conjugate-linear in its first argument.",
+          "correspondence": "Writing Eq. (3) in coordinates and taking moduli removes the scalar Weyl phase. Equation (1) gives the index r+2j in Eq. (8), which agrees with the sum displayed in Eq. (26).",
+          "definitions": "Equations (1)–(5) give the residue-indexed shift and clock, Weyl displacements, unit SIC overlap condition, imaginary zeroth coordinate, unit modulus and reflection off zero, and the positive normalization factor.",
+          "hypotheses": "Each positive odd dimension and each residue-indexed complex vector are quantified. The vector satisfies the ansatz and its normalized form satisfies all nonidentity Weyl overlap conditions.",
+          "reviewer": "site-review-lcZVuak7wsuBUEH1HVU6dGNQOe1943bHMu0fT1Wl0L8",
+          "scope": "This is the odd-dimensional forward conjecture. Proposition 1 rewrites its equality under the ansatz. The paper separately treats the converse, even-dimensional analogues, and additional permutation symmetries.",
+          "source_statement": "The conjecture paragraph in §1 p. 3 universally asserts the X-overlap equation for almost flat SIC fiducials in odd dimension. Equations (7) and (8) are the normalized and unnormalized forms."
+        },
+        "dependencies": "The target imports Mathlib for the cyclic index, additive character, finite sums, complex norm and conjugation. The indicated TrureTuring file supplies an independently pinned proof and the two coordinate identities for the proof submission.",
+        "domains": "The dimension is a positive odd natural number. The coordinates and exponents are in ZMod d, the coordinates take complex values, and real positive square roots give the scalars appearing in the complex equality.",
+        "evidence": {
+          "audit_sha256": "a7da5685282a2ac983bd765d6f13b781c46861ed00a61c07128070335c725d2b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acb7ff53f6b630cf040712d71036332e7c2ea5cdb9ecbb11c3ba7fef8a6f728d"
+        },
+        "nonvacuity": "Sections 3.1 and 3.2 exhibit dimension-7 and dimension-19 almost flat SIC examples. These dimensions have nonzero residues, so the forward conditional makes a substantive assertion.",
+        "preparer": "site-publication-abf7b5d61a5aa5f49b9e618bf2ec57ab2590793e",
+        "reviewer": "site-review-lcZVuak7wsuBUEH1HVU6dGNQOe1943bHMu0fT1Wl0L8",
+        "source_sha256": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6",
+        "target_digest": "b6e62bd57a2ea0c08cbc9d0ece2b2777abcbbdb8d358fb33579ea35cf61ebade"
+      },
       "source": {
         "authors": [
           "Ingemar Bengtsson",
@@ -35,7 +59,7 @@
         "revision": "abf7b5d61a5aa5f49b9e618bf2ec57ab2590793e",
         "sha256": "c25f156784bd794b284ecc02d63397c0627ddbc5679c73ce068b2c8b535064f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6e62bd57a2ea0c08cbc9d0ece2b2777abcbbdb8d358fb33579ea35cf61ebade"
     }
   }
